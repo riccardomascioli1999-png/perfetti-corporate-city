@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Impresa Perfetti / ACEA - Gran Premio Operai HD</title>
+  <title>Impresa Perfetti / ACEA - Gran Premio Cantieri MT/BT</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     canvas { touch-action: none; }
@@ -22,7 +22,7 @@
           <h1 class="text-xl font-extrabold text-amber-400 tracking-wide flex items-center gap-2">
             IMPRESA PERFETTI <span class="text-xs bg-cyan-600 text-white px-2 py-0.5 rounded font-bold">ACEA / CEBAT</span>
           </h1>
-          <p class="text-xs text-slate-400">Gran Premio Operai & Cantieri MT/BT (HD Edition)</p>
+          <p class="text-xs text-slate-400">Circuito di Cantiere Urbano MT/BT (Roma Division)</p>
         </div>
       </div>
 
@@ -31,8 +31,8 @@
         <div class="flex flex-col">
           <label class="text-[10px] uppercase font-bold text-slate-400">Pilota Protagonista</label>
           <select id="select-driver" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-amber-300 font-semibold focus:outline-none focus:border-amber-400">
-            <option value="riccardo">Riccardo (Direttore Generale)</option>
-            <option value="rspp">Rspp (Barba Bianca & Sicurezza)</option>
+            <option value="riccardo">Riccardo (Direttore)</option>
+            <option value="rspp">Rspp (Barba Bianca & Occhiali)</option>
             <option value="marcuccio">Marcuccio (Con Birra 🍺)</option>
             <option value="ciucci">Riccardo Ciucci (Archeologo 🤠)</option>
             <option value="boss">Boss Alessandro Perfetti (Sigaretta & Romanista 💛❤️)</option>
@@ -42,9 +42,9 @@
         <div class="flex flex-col">
           <label class="text-[10px] uppercase font-bold text-slate-400">Mezzo Aziendale</label>
           <select id="select-vehicle" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-cyan-300 font-semibold focus:outline-none focus:border-cyan-400">
-            <option value="van">Furgone CEBAT / Perfetti (Blu)</option>
-            <option value="truck">Camion Scavi MT/BT (Giallo)</option>
-            <option value="f1">Monoposto F1 Perfetti (Rosso)</option>
+            <option value="van">Furgone CEBAT / Perfetti</option>
+            <option value="truck">Camion Scavi MT/BT</option>
+            <option value="f1">Monoposto F1 Perfetti</option>
           </select>
         </div>
       </div>
@@ -73,9 +73,9 @@
         
         <!-- Overlay Inizio / Vittoria -->
         <div id="overlay-menu" class="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center p-6 text-center gap-4 z-20">
-          <h2 id="overlay-title" class="text-3xl font-black text-amber-400 tracking-wider">GRAN PREMIO IMPRESA PERFETTI & ACEA</h2>
-          <p id="overlay-desc" class="text-xs text-slate-300 max-w-md">Sfida i colleghi sul tracciato aziendale! Evita i coni da cantiere e sfrutta la traiettoria ideale sull'asfalto.</p>
-          <button id="btn-start" class="bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black px-8 py-3 rounded-xl shadow-lg transform hover:scale-105 transition text-sm">AVVIA LA GARA 🏁</button>
+          <h2 id="overlay-title" class="text-3xl font-black text-amber-400 tracking-wider">CIRCUITO CANTIERE IMPRESA PERFETTI & ACEA</h2>
+          <p id="overlay-desc" class="text-xs text-slate-300 max-w-md">Affronta il nuovo tracciato a S tra scavi stradali, cavi di Media/Bassa tensione a vista e bobine! Non finire sul brecciolino.</p>
+          <button id="btn-start" class="bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black px-8 py-3 rounded-xl shadow-lg transform hover:scale-105 transition text-sm">ENTRA IN PISTA 🏁</button>
         </div>
       </div>
 
@@ -107,26 +107,25 @@
       ctx.save();
       ctx.translate(x, y);
 
-      // Collo e Spalle
+      // Spalle / Gilet
       ctx.fillStyle = d.vest ? '#f97316' : '#1e293b';
       ctx.beginPath();
       ctx.ellipse(size/2, size*0.85, size*0.4, size*0.25, 0, Math.PI, 0);
       ctx.fill();
 
-      // Strips Alta Visibilità
       if (d.vest) {
         ctx.fillStyle = '#facc15';
         ctx.fillRect(size*0.2, size*0.75, size*0.12, size*0.25);
         ctx.fillRect(size*0.68, size*0.75, size*0.12, size*0.25);
       }
 
-      // Volto Umano
+      // Viso
       ctx.fillStyle = d.skin;
       ctx.beginPath();
       ctx.ellipse(size/2, size*0.45, size*0.28, size*0.33, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Capelli / Elmetto / Cappello
+      // Testa / Cappello
       if (d.extra === 'helmet') {
         ctx.fillStyle = '#facc15';
         ctx.beginPath();
@@ -146,7 +145,7 @@
         ctx.fill();
       }
 
-      // Barba Dettagliata
+      // Barba
       if (d.beard) {
         ctx.fillStyle = d.beard;
         ctx.beginPath();
@@ -162,7 +161,6 @@
       ctx.fillRect(size*0.36, size*0.4, size*0.05, size*0.05);
       ctx.fillRect(size*0.6, size*0.4, size*0.05, size*0.05);
 
-      // Occhiali
       if (d.glasses) {
         ctx.strokeStyle = '#020617';
         ctx.lineWidth = size*0.035;
@@ -174,19 +172,16 @@
         ctx.stroke();
       }
 
-      // Extras (Birra / Sciarpa Roma & Sigaretta)
       if (d.extra === 'beer') {
         ctx.fillStyle = '#f59e0b';
         ctx.fillRect(size*0.75, size*0.4, size*0.2, size*0.35);
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(size*0.72, size*0.35, size*0.26, size*0.1);
       } else if (d.extra === 'roma') {
-        // Sciarpa Giallorossa
         ctx.fillStyle = '#ca8a04';
         ctx.fillRect(size*0.2, size*0.7, size*0.6, size*0.08);
         ctx.fillStyle = '#dc2626';
         ctx.fillRect(size*0.2, size*0.78, size*0.6, size*0.08);
-        // Sigaretta e Fumo
         ctx.fillStyle = '#f8fafc';
         ctx.fillRect(size*0.5, size*0.56, size*0.25, size*0.04);
         ctx.fillStyle = '#ef4444';
@@ -196,7 +191,6 @@
       ctx.restore();
     }
 
-    // Avatar Top Left
     const avatarCanvas = document.getElementById('main-avatar-canvas');
     const avatarCtx = avatarCanvas.getContext('2d');
     function updateAvatarHeader() {
@@ -215,11 +209,11 @@
 
     updateAvatarHeader();
 
-    // Motore di Gioco HD
+    // Motore Gioco pista di cantiere avanzata
     const canvas = document.getElementById('game-canvas');
     const ctx = canvas.getContext('2d');
     let gameRunning = false;
-    let carX = 960, carY = 820, speed = 0, angle = 0, turbo = 30, lap = 1;
+    let carX = 450, carY = 920, speed = 0, angle = Math.PI / 2, turbo = 30, lap = 1;
     const keys = {};
 
     window.addEventListener('keydown', e => keys[e.code] = true);
@@ -237,9 +231,43 @@
     document.getElementById('btn-start').onclick = () => {
       document.getElementById('overlay-menu').classList.add('hidden');
       gameRunning = true;
-      carX = 960; carY = 820; speed = 0; angle = 0; lap = 1; turbo = 30;
+      carX = 450; carY = 920; speed = 0; angle = Math.PI / 2; lap = 1; turbo = 30;
       requestAnimationFrame(gameLoop);
     };
+
+    function drawCantiereDetails() {
+      // Bobine cavo sui lati
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath(); ctx.arc(250, 200, 35, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath(); ctx.arc(250, 200, 20, 0, Math.PI*2); ctx.fill();
+
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath(); ctx.arc(1680, 880, 40, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath(); ctx.arc(1680, 880, 24, 0, Math.PI*2); ctx.fill();
+
+      // Container Aziendali Perfetti / ACEA
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(1500, 150, 220, 100);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('UFF. TECNICO ACEA', 1515, 210);
+
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(200, 820, 180, 90);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('IMPRESA PERFETTI', 210, 870);
+
+      // Scavi con cavi elettrici rossi a terra
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(800, 420, 320, 50);
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(800, 445); ctx.lineTo(1120, 445); ctx.stroke();
+      ctx.strokeStyle = '#38bdf8';
+      ctx.beginPath(); ctx.moveTo(800, 435); ctx.lineTo(1120, 435); ctx.stroke();
+    }
 
     function gameLoop() {
       if (!gameRunning) return;
@@ -259,100 +287,79 @@
       carX += Math.sin(angle) * speed;
       carY -= Math.cos(angle) * speed;
 
-      // Render Campo & Pista HD (1920x1080)
-      ctx.fillStyle = '#0f172a';
+      // Sfondo Cantiere
+      ctx.fillStyle = '#1e293b';
       ctx.fillRect(0, 0, 1920, 1080);
 
-      // Erba del cantiere
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(40, 40, 1840, 1000);
+      // Terreno brecciolino/terra ai lati
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(50, 50, 1820, 980);
 
-      // Asfalto Pista
-      ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 220;
+      // Tracciato ad "S" e Curve Tecniche di Asfalto
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 210;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.beginPath();
-      ctx.ellipse(960, 540, 680, 320, 0, 0, Math.PI * 2);
+      ctx.moveTo(350, 920);
+      ctx.lineTo(1550, 920);
+      ctx.bezierCurveTo(1850, 920, 1850, 540, 1550, 540);
+      ctx.lineTo(600, 540);
+      ctx.bezierCurveTo(300, 540, 300, 180, 600, 180);
+      ctx.lineTo(1550, 180);
+      ctx.bezierCurveTo(1850, 180, 1850, 920, 1550, 920);
       ctx.stroke();
 
-      // Cordoli Esterni Bianchi/Rossi
-      ctx.strokeStyle = '#dc2626';
-      ctx.lineWidth = 14;
-      ctx.beginPath();
-      ctx.ellipse(960, 540, 795, 435, 0, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Centro Erba Infield
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath();
-      ctx.ellipse(960, 540, 560, 200, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Strisce segnaletiche orizzontali
-      ctx.strokeStyle = '#e2e8f0';
-      ctx.lineWidth = 4;
-      ctx.setLineDash([30, 30]);
-      ctx.beginPath();
-      ctx.ellipse(960, 540, 680, 320, 0, 0, Math.PI * 2);
+      // Segnaletica Bianca e Cordoli Giallo/Neri di Cantiere
+      ctx.strokeStyle = '#eab308';
+      ctx.lineWidth = 8;
+      ctx.setLineDash([40, 30]);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Traguardo & Sponsor ACEA / IMPRESA PERFETTI
+      // Dettagli cantiere, bobine e container
+      drawCantiereDetails();
+
+      // Traguardo ACEA / PERFETTI
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(920, 710, 20, 220);
+      ctx.fillRect(450, 815, 15, 210);
       ctx.fillStyle = '#000000';
-      for(let i=0; i<220; i+=20) {
-        if((i/20)%2===0) ctx.fillRect(920, 710+i, 10, 10);
-        else ctx.fillRect(930, 710+i, 10, 10);
+      for(let i=0; i<210; i+=21) {
+        if((i/21)%2===0) ctx.fillRect(450, 815+i, 8, 10);
+        else ctx.fillRect(458, 815+i, 7, 10);
       }
 
-      // Insegna Sponsor a terra
+      // Banner Partenza con scritte ufficiali
       ctx.fillStyle = '#0284c7';
-      ctx.fillRect(800, 280, 320, 60);
+      ctx.fillRect(380, 780, 160, 35);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 28px sans-serif';
-      ctx.fillText('ACEA / IMPRESA PERFETTI', 810, 320);
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText('START - PERFETTI', 390, 803);
 
-      // Disegno Veicolo Dettagliato
+      // Veicolo Giocatore
       ctx.save();
       ctx.translate(carX, carY);
       ctx.rotate(angle);
 
       if (selectedVehicleKey === 'van') {
-        // Furgone CEBAT/Perfetti
-        ctx.fillStyle = '#0284c7';
-        ctx.fillRect(-35, -70, 70, 140);
-        ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(-30, -40, 60, 25); // Parabrezza
-        ctx.fillStyle = '#0284c7';
-        ctx.fillRect(-32, 60, 64, 10);
-        // Logo sul tetto
-        ctx.fillStyle = '#facc15';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.fillText('PERFETTI', -26, 10);
+        ctx.fillStyle = '#0284c7'; ctx.fillRect(-35, -70, 70, 140);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(-30, -40, 60, 25);
+        ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('PERFETTI', -26, 10);
       } else if (selectedVehicleKey === 'truck') {
-        // Camion Scavi
-        ctx.fillStyle = '#eab308';
-        ctx.fillRect(-40, -80, 80, 160);
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(-34, 0, 68, 70); // Cassone
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(-35, -60, 70, 30); // Vetro
+        ctx.fillStyle = '#eab308'; ctx.fillRect(-40, -80, 80, 160);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(-34, 0, 68, 70);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(-35, -60, 70, 30);
       } else {
-        // Monoposto F1
-        ctx.fillStyle = '#dc2626';
-        ctx.fillRect(-20, -75, 40, 150);
-        ctx.fillStyle = '#991b1b';
-        ctx.fillRect(-35, 55, 70, 20); // Alettone
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(-20, -75, 40, 150);
+        ctx.fillStyle = '#991b1b'; ctx.fillRect(-35, 55, 70, 20);
       }
 
       // Ruote
       ctx.fillStyle = '#000000';
-      ctx.fillRect(-42, -55, 10, 30);
-      ctx.fillRect(32, -55, 10, 30);
-      ctx.fillRect(-42, 30, 10, 30);
-      ctx.fillRect(32, 30, 10, 30);
+      ctx.fillRect(-42, -55, 10, 30); ctx.fillRect(32, -55, 10, 30);
+      ctx.fillRect(-42, 30, 10, 30);  ctx.fillRect(32, 30, 10, 30);
 
-      // Pilota Umano visibile dall'alto
+      // Pilota
       drawHumanAvatar(ctx, selectedDriverKey, -30, -35, 60);
 
       ctx.restore();
