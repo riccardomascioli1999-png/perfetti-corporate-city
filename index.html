@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfetti Corporate City - Il Villaggio Aziendale</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .grid-cell { transition: all 0.2s ease; }
+    .grid-cell:hover { transform: scale(1.02); z-index: 10; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+  <div class="max-w-7xl mx-auto p-4 flex flex-col gap-6">
+    <!-- Header / Navbar -->
+    <header class="bg-slate-800 border border-slate-700 rounded-2xl p-4 flex flex-wrap justify-between items-center shadow-xl">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 bg-slate-700 relative shadow-inner">
+          <svg class="w-full h-full" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="50" fill="#334155"/>
+            <circle cx="50" cy="40" r="22" fill="#fed7aa"/>
+            <ellipse cx="50" cy="85" r="35" rx="35" ry="25" fill="#0284c7"/>
+            <polygon points="15,60 85,60 75,95 25,95" fill="#eab308"/>
+            <rect x="25" y="68" width="50" height="6" fill="#cbd5e1"/>
+            <rect x="35" y="32" width="12" height="10" rx="2" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+            <rect x="53" y="32" width="12" height="10" rx="2" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="47" y1="37" x2="53" y2="37" stroke="#1e293b" stroke-width="2.5"/>
+            <path d="M 32 48 Q 50 56 68 48" fill="#475569" stroke="#334155" stroke-width="1"/>
+            <path d="M 36 50 Q 50 62 64 50" fill="#e2e8f0"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold text-amber-400">IMPRESA PERFETTI</h1>
+          <p class="text-xs text-slate-400">Direttore Generale: <span class="text-emerald-400 font-semibold">Riccardo</span></p>
+        </div>
+      </div>
+
+      <!-- Dashboard Risorse -->
+      <div class="flex flex-wrap gap-4 text-sm font-semibold">
+        <div class="bg-slate-900/80 px-4 py-2 rounded-xl border border-slate-700 flex items-center gap-2">
+          <span>💰 Budget:</span> <span id="res-money" class="text-emerald-400">100.000 €</span>
+        </div>
+        <div class="bg-slate-900/80 px-4 py-2 rounded-xl border border-slate-700 flex items-center gap-2">
+          <span>⚡ Energia:</span> <span id="res-power" class="text-cyan-400">500 kWh</span>
+        </div>
+        <div class="bg-slate-900/80 px-4 py-2 rounded-xl border border-slate-700 flex items-center gap-2">
+          <span>🏗️ Materiali:</span> <span id="res-materials" class="text-amber-400">200 t</span>
+        </div>
+        <div class="bg-slate-900/80 px-4 py-2 rounded-xl border border-slate-700 flex items-center gap-2">
+          <span>⭐ Reputazione:</span> <span id="res-rep" class="text-purple-400">100</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <!-- Pannello di Costruzione -->
+      <aside class="bg-slate-800 border border-slate-700 rounded-2xl p-4 flex flex-col gap-4">
+        <h2 class="text-lg font-bold text-slate-200 border-b border-slate-700 pb-2">Edifici Aziendali</h2>
+        <div class="flex flex-col gap-3" id="build-menu"></div>
+      </aside>
+
+      <!-- Mappa di Gioco -->
+      <main class="lg:col-span-2 bg-slate-950 border border-slate-800 rounded-2xl p-6 relative overflow-hidden flex flex-col items-center justify-center min-h-[500px]">
+        <h2 class="absolute top-4 left-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Mappa Villaggio Aziendale (8x8)</h2>
+        <div id="grid-container" class="grid grid-cols-8 gap-2 w-full max-w-[480px] aspect-square mt-6"></div>
+      </main>
+
+      <!-- Pannello Gestione & Log -->
+      <aside class="bg-slate-800 border border-slate-700 rounded-2xl p-4 flex flex-col gap-4">
+        <h2 class="text-lg font-bold text-slate-200 border-b border-slate-700 pb-2">Gestione Operativa</h2>
+        
+        <div class="bg-slate-900 p-3 rounded-xl border border-slate-700">
+          <h3 class="text-sm font-semibold text-amber-400 mb-2">Contratti Attivi</h3>
+          <p class="text-xs text-slate-400 mb-3">Accetta appalti MT/BT per generare profitti ed espandere l'azienda.</p>
+          <button id="btn-contract" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2 rounded-lg transition">Accetta Appalto MT/BT (+15.000 €)</button>
+        </div>
+
+        <div class="flex-1 flex flex-col">
+          <h3 class="text-sm font-semibold text-slate-300 mb-2">Registro Attività Cantiere</h3>
+          <div id="log-container" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-400 overflow-y-auto max-h-[220px] flex flex-col gap-1"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const BUILDINGS = {
+      hq: { name: 'Sede Centrale HQ', cost: 50000, power: -50, materials: 0, rep: 50, icon: '🏢', desc: 'Ufficio Tecnico & Direzione' },
+      depot: { name: 'Deposito Furgoni & Gru', cost: 20000, power: -20, materials: 50, rep: 10, icon: '🚚', desc: 'Aumenta la flotta aziendale' },
+      power: { name: 'Centrale Elettrica MT/BT', cost: 35000, power: 300, materials: -30, rep: 20, icon: '⚡', desc: 'Genera energia per la rete' },
+      workshop: { name: 'Officina Giunti MT', cost: 15000, power: -30, materials: 100, rep: 15, icon: '🛠️', desc: 'Produzione giunti e cavi' }
+    };
+
+    let state = JSON.parse(localStorage.getItem('perfetti_game_state')) || {
+      money: 100000,
+      power: 500,
+      materials: 200,
+      rep: 100,
+      grid: Array(64).fill(null),
+      selectedBuilding: null
+    };
+
+    function saveState() {
+      localStorage.setItem('perfetti_game_state', JSON.stringify(state));
+    }
+
+    function addLog(msg) {
+      const container = document.getElementById('log-container');
+      const item = document.createElement('div');
+      item.className = 'py-1 border-b border-slate-900 text-slate-300';
+      item.innerHTML = `<span class="text-slate-500">[${new Date().toLocaleTimeString()}]</span> ${msg}`;
+      container.prepend(item);
+    }
+
+    function updateUI() {
+      document.getElementById('res-money').innerText = state.money.toLocaleString() + ' €';
+      document.getElementById('res-power').innerText = state.power.toLocaleString() + ' kWh';
+      document.getElementById('res-materials').innerText = state.materials.toLocaleString() + ' t';
+      document.getElementById('res-rep').innerText = state.rep.toLocaleString();
+
+      const menu = document.getElementById('build-menu');
+      menu.innerHTML = '';
+      Object.keys(BUILDINGS).forEach(key => {
+        const b = BUILDINGS[key];
+        const btn = document.createElement('button');
+        const isSelected = state.selectedBuilding === key;
+        btn.className = `p-3 rounded-xl border text-left flex flex-col gap-1 transition ${isSelected ? 'border-amber-400 bg-amber-400/10' : 'border-slate-700 bg-slate-900/60 hover:bg-slate-700/50'}`;
+        btn.onclick = () => {
+          state.selectedBuilding = isSelected ? null : key;
+          updateUI();
+        };
+        btn.innerHTML = `
+          <div class="flex justify-between items-center font-semibold text-sm">
+            <span>${b.icon} ${b.name}</span>
+            <span class="text-amber-400">${b.cost.toLocaleString()} €</span>
+          </div>
+          <p class="text-xs text-slate-400">${b.desc}</p>
+        `;
+        menu.appendChild(btn);
+      });
+
+      const grid = document.getElementById('grid-container');
+      grid.innerHTML = '';
+      state.grid.forEach((cell, idx) => {
+        const div = document.createElement('div');
+        div.className = 'grid-cell bg-slate-900 border border-slate-800 rounded-lg flex items-center justify-center text-xl cursor-pointer select-none aspect-square';
+        div.innerText = cell ? BUILDINGS[cell].icon : '';
+        div.onclick = () => handleCellClick(idx);
+        grid.appendChild(div);
+      });
+    }
+
+    function handleCellClick(idx) {
+      if (!state.selectedBuilding) {
+        if (state.grid[idx]) {
+          const bName = BUILDINGS[state.grid[idx]].name;
+          addLog(`Selezionata struttura: ${bName} nella casella ${idx + 1}`);
+        }
+        return;
+      }
+
+      const b = BUILDINGS[state.selectedBuilding];
+      if (state.grid[idx]) {
+        addLog('⚠️ Terreno già occupato!');
+        return;
+      }
+      if (state.money < b.cost) {
+        addLog('❌ Budget insufficiente!');
+        return;
+      }
+
+      state.money -= b.cost;
+      state.power += b.power;
+      state.materials += b.materials;
+      state.rep += b.rep;
+      state.grid[idx] = state.selectedBuilding;
+
+      addLog(`✨ Costruito: <strong>${b.name}</strong> nel villaggio!`);
+      saveState();
+      updateUI();
+    }
+
+    document.getElementById('btn-contract').onclick = () => {
+      state.money += 15000;
+      state.rep += 5;
+      addLog('✅ Completato appalto guasti MT/BT per e-distribuzione! (+15.000 €)');
+      saveState();
+      updateUI();
+    };
+
+    // Passive Income Loop
+    setInterval(() => {
+      let passiveMoney = 0;
+      state.grid.forEach(cell => {
+        if (cell === 'power') passiveMoney += 200;
+        if (cell === 'workshop') passiveMoney += 150;
+        if (cell === 'depot') passiveMoney += 100;
+      });
+      if (passiveMoney > 0) {
+        state.money += passiveMoney;
+        saveState();
+        updateUI();
+      }
+    }, 3000);
+
+    updateUI();
+    addLog('👋 Benvenuto Direttore! Inizia la costruzione del villaggio Impresa Perfetti.');
+  </script>
+</body>
+</html>
